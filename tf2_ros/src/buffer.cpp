@@ -139,6 +139,7 @@ Buffer::canTransform(const std::string& target_frame, const std::string& source_
       sleep_fallback_to_wall(sleep_duration);
     }
   bool retval = canTransform(target_frame, source_frame, time, errstr);
+  ROS_INFO("canTransform Flag 0");
   conditionally_append_timeout_info(errstr, start_time, timeout);
   return retval;
 }
@@ -169,6 +170,7 @@ Buffer::canTransform(const std::string& target_frame, const ros::Time& target_ti
            sleep_fallback_to_wall(sleep_duration);
          }
   bool retval = canTransform(target_frame, target_time, source_frame, source_time, fixed_frame, errstr);
+  ROS_INFO("canTransform Flag 1");
   conditionally_append_timeout_info(errstr, start_time, timeout);
   return retval; 
 }
